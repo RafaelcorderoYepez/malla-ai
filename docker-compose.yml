@@ -9,6 +9,10 @@
 #     (n8n lo alcanza en http://host.docker.internal:3200)
 #   - producción: docker compose --profile produccion up -d  (servicio motor-claude, con ANTHROPIC_API_KEY
 #     de .env.produccion) y MOTOR_CLAUDE_URL=http://motor-claude:3200 antes de ./scripts/n8n-setup.sh
+# Nombre fijo del proyecto de compose: si no, Docker lo toma del nombre de la carpeta y, al renombrarla, creará
+# volúmenes nuevos y vacíos (se perderían las credenciales y los flujos de n8n). Los volúmenes existentes son ai-agency_*.
+name: ai-agency
+
 services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-2.48.7}   # versión fija; para actualizar, cámbiala y revisa las notas de n8n
