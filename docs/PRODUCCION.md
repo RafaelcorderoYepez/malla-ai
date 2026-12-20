@@ -26,7 +26,7 @@ Solo Caddy publica puertos (80 y 443). n8n y el motor no tienen puerto en el hos
 ## 2. Instalar
 
 ```bash
-git clone https://github.com/RafaelcorderoYepez/ai-agency.git && cd ai-agency
+git clone https://github.com/RafaelcorderoYepez/malla-ai.git && cd malla-ai
 cp .env.example .env                       # rellénalo (ver abajo)
 cp .env.produccion.example .env.produccion # ANTHROPIC_API_KEY
 cp dashboard/.env.produccion.example dashboard/.env.produccion
@@ -92,7 +92,7 @@ El código está en git; lo que **no** está: la base de n8n (credenciales cifra
 ./scripts/respaldo.sh            # copia el volumen de n8n (y Supabase si defines SUPABASE_DB_URL en .env)
 ```
 
-- [ ] Programarlo cada noche: `30 3 * * * cd /ruta/ai-agency && ./scripts/respaldo.sh >> respaldos/respaldo.log 2>&1`
+- [ ] Programarlo cada noche: `30 3 * * * cd /ruta/malla-ai && ./scripts/respaldo.sh >> respaldos/respaldo.log 2>&1`
 - [ ] **Sacar las copias del servidor** (rclone, scp, almacenamiento de objetos): un respaldo en el mismo disco no protege de perderlo.
 - [ ] Probar una restauración al menos una vez.
 - [ ] Supabase gratuito no tiene copias automáticas: usa `SUPABASE_DB_URL` o evalúa un plan pago antes de tener datos reales de clientes.

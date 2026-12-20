@@ -3,7 +3,7 @@
 # ejecuciones) y, si defines SUPABASE_DB_URL en .env, un volcado de la base de datos de Supabase (esquema public).
 #   ./scripts/respaldo.sh                       # copia en respaldos/ y borra las de más de 14 días
 #   RESPALDO_DIAS=30 RESPALDO_DIR=/mnt/copias ./scripts/respaldo.sh
-# Programarlo (cron, cada noche 3:30):  30 3 * * * cd /ruta/ai-agency && ./scripts/respaldo.sh >> respaldos/respaldo.log 2>&1
+# Programarlo (cron, cada noche 3:30):  30 3 * * * cd /ruta/malla-ai && ./scripts/respaldo.sh >> respaldos/respaldo.log 2>&1
 # OJO: las copias NO incluyen .env, .env.produccion ni dashboard/.env.produccion (son secretos). Guárdalos aparte en un
 # gestor de contraseñas; sobre todo N8N_ENCRYPTION_KEY: sin ella, las credenciales de n8n respaldadas no se pueden leer.
 # Y llévate las copias fuera del servidor (rclone, scp, almacenamiento de objetos): un respaldo en el mismo disco no sirve.
