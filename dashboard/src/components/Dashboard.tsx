@@ -393,7 +393,7 @@ export default function Dashboard() {
             </div>
 
             <div className="mt-8">
-              <VisorEntregable proyecto={proyecto} numero={seleccionado} />
+              <VisorEntregable proyecto={proyecto} numero={seleccionado} onCambio={refrescar} />
             </div>
           </>
         )}
