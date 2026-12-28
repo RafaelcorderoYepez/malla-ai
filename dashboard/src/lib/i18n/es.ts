@@ -221,6 +221,17 @@ export const es = {
     despliegue: "Instrucciones de despliegue",
     flujo: "Flujo n8n",
     nodos: (n: number) => `${n} nodos`,
+    ajuste: {
+      titulo: "Ajustar la landing sin cambiar el diseño",
+      ayuda: "Describe qué quieres cambiar. Se conservan colores, tipografías y estructura; el flujo de n8n no se toca.",
+      ejemplo: "Ej.: el texto de los títulos casi no se lee; ponlo en un color oscuro con buen contraste.",
+      aplicar: "Aplicar cambios",
+      aplicando: "Aplicando los cambios… (suele tardar 1 o 2 minutos)",
+      deshacer: "Deshacer el último ajuste",
+      confirmarDeshacer: "¿Volver a la landing anterior al último ajuste?",
+      guardado: "Ajuste aplicado.",
+      deshecho: "Ajuste deshecho.",
+    },
   },
   crm: {
     titulo: "CRM",

@@ -11,7 +11,7 @@ import VisorInvestigador from "./VisorInvestigador";
 import VisorMarketing from "./VisorMarketing";
 import VisorProspectador from "./VisorProspectador";
 
-export default function VisorEntregable({ proyecto, numero }: { proyecto: Proyecto | null; numero: NumeroAgente | null }) {
+export default function VisorEntregable({ proyecto, numero, onCambio }: { proyecto: Proyecto | null; numero: NumeroAgente | null; /** Recarga el proyecto tras un ajuste de la landing. */ onCambio: () => Promise<void> }) {
   const t = useT();
   const agente = numero ? agentePorNumero(numero) : undefined;
   if (!proyecto || !agente || !tieneDatos(proyecto[agente.columna])) {
@@ -39,7 +39,7 @@ export default function VisorEntregable({ proyecto, numero }: { proyecto: Proyec
       {agente.numero === 2 && <VisorMarketing datos={proyecto.output_copy!} />}
       {agente.numero === 3 && <VisorProspectador datos={proyecto.output_leads!} />}
       {agente.numero === 4 && <VisorComercial datos={proyecto.output_propuesta!} />}
-      {agente.numero === 5 && <VisorConstructor datos={proyecto.output_construccion!} proyectoId={proyecto.id} />}
+      {agente.numero === 5 && <VisorConstructor datos={proyecto.output_construccion!} proyectoId={proyecto.id} onCambio={onCambio} />}
     </div>
   );
 }

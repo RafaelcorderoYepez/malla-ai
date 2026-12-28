@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useT } from "@/lib/i18n/idioma";
 import type { Construccion } from "@/lib/tipos";
 import { cx, Panel, Parrafo } from "../ui";
+import AjusteLandingProyecto from "./AjusteLandingProyecto";
 
 const ANCHOS = {
   escritorio: { ancho: "100%", icono: Monitor },
@@ -28,7 +29,7 @@ function descargar(nombre: string, contenido: string, tipo: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export default function VisorConstructor({ datos, proyectoId }: { datos: Construccion; proyectoId: number }) {
+export default function VisorConstructor({ datos, proyectoId, onCambio }: { datos: Construccion; proyectoId: number; onCambio: () => Promise<void> }) {
   const t = useT().constructor;
   const [dispositivo, setDispositivo] = useState<Dispositivo>("escritorio");
   const html = datos.landing_html ?? "";
@@ -82,6 +83,8 @@ export default function VisorConstructor({ datos, proyectoId }: { datos: Constru
           <ul className="list-disc space-y-1 pl-5 text-sm text-amber-200">{avisos.map((a) => <li key={a}>{a}</li>)}</ul>
         </div>
       )}
+
+      {html && <AjusteLandingProyecto proyectoId={proyectoId} puedeDeshacer={!!datos.ajuste_anterior} onCambio={onCambio} />}
 
       <Panel
         titulo={t.vistaPrevia}

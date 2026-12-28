@@ -153,6 +153,8 @@ export interface Construccion {
     settings?: Record<string, unknown>;
   };
   control_calidad?: { avisos?: string[]; html_caracteres?: number; nodos_flujo?: number };
+  /** Landing previa al último ajuste (un solo nivel de deshacer). */
+  ajuste_anterior?: { landing_html: string; fecha: string; cambios: string } | null;
 }
 
 /** Respuesta de los webhooks de n8n (todos los flujos usan este formato). */

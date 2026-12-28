@@ -220,6 +220,17 @@ export const en: Textos = {
     despliegue: "Deployment instructions",
     flujo: "n8n workflow",
     nodos: (n) => `${n} nodes`,
+    ajuste: {
+      titulo: "Adjust the landing without changing its design",
+      ayuda: "Describe what you want to change. Colors, fonts and structure are kept; the n8n workflow is not touched.",
+      ejemplo: "E.g.: the heading text is almost unreadable; make it a dark color with good contrast.",
+      aplicar: "Apply changes",
+      aplicando: "Applying the changes… (usually takes 1 or 2 minutes)",
+      deshacer: "Undo the last adjustment",
+      confirmarDeshacer: "Go back to the landing as it was before the last adjustment?",
+      guardado: "Adjustment applied.",
+      deshecho: "Adjustment undone.",
+    },
   },
   crm: {
     titulo: "CRM",
